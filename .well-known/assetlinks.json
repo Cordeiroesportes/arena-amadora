@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.esportein.app",
+      "sha256_cert_fingerprints":
+        ["76:A8:20:2C:F7:0E:D5:46:1D:6E:0D:3E:FC:60:15:5B:55:B1:81:AF:15:BE:C3:5C:D1:F4:77:8B:94:F3:36:AE"]
+    }
+  }
+]
