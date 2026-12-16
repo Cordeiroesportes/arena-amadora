@@ -1677,3 +1677,88 @@ button, input, select, textarea {
   .rodape { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 78px)); }
   .banner-torneio { flex-basis: 88%; }
 }
+
+/* =====================================================================
+   Correções de dezembro/2026 (v19)
+   ===================================================================== */
+
+/* ---------- banner de instalar: o X só recolhe a faixa ---------- */
+.banner-instalar.recolhido { padding-top: 5px; padding-bottom: 5px; cursor: pointer; }
+.banner-instalar.recolhido .banner-instalar-icone,
+.banner-instalar.recolhido #texto-banner-instalar { display: none; }
+.banner-instalar.recolhido .banner-instalar-btn { padding: 5px 12px; }
+.banner-instalar-btn { min-height: 34px; }
+.banner-instalar-fechar { min-width: 36px; min-height: 36px; font-size: 20px; }
+
+/* ---------- modal da primeira visita: não cobre o menu de baixo ---------- */
+.overlay-primeiro-esporte { z-index: 90; }
+@media (max-width: 640px) {
+  .overlay-primeiro-esporte { padding-bottom: calc(86px + env(safe-area-inset-bottom)); overflow-y: auto; align-items: flex-start; padding-top: 24px; }
+  .cartao-primeiro-esporte { margin: auto; }
+}
+
+/* ---------- filtros com rótulo visível + resultado ---------- */
+.filtros-rotulados { align-items: flex-end; }
+.filtro-campo { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--tinta-suave); }
+.filtros .filtro-campo select, .filtros .filtro-campo input { flex: none; width: 100%; min-width: 0; font-weight: 400; }
+.resultado-filtros { font-size: 13.5px; font-weight: 700; color: var(--tinta); margin: -10px 0 16px; }
+.lista-ranking-resumo, #lista-ranking .resultado-filtros { margin: 0 0 10px; }
+
+/* ---------- aviso legal discreto + nota perto do contato ---------- */
+.aviso-legal-discreto { display: block; background: transparent; border: 0; border-top: 1px solid var(--linha-escura); border-radius: 0; padding: 12px 0 0; margin: 24px 0 0; font-size: 12px; color: var(--tinta-suave); }
+.aviso-legal-discreto a { color: var(--tinta-suave); font-weight: 600; }
+.nota-contato { flex-basis: 100%; width: 100%; font-size: 12px; color: var(--tinta-suave); margin: 8px 0 0; line-height: 1.4; }
+
+/* ---------- anúncio ---------- */
+.rotulo-anuncio { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 6px; }
+.secao-banner-propaganda.anuncio-discreto { padding-top: 6px; padding-bottom: 6px; opacity: .92; }
+
+/* ---------- cadastro: aceite dos termos sem cortar na borda ---------- */
+.aceite-termos { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 13.5px; line-height: 1.45; }
+.campo .aceite-termos input { width: auto; flex: 0 0 auto; margin-top: 3px; }
+.aceite-termos span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- estados vazios com ação / Avise-me ---------- */
+.vazio-com-acao p { margin: 0 0 14px; }
+.vazio-com-acao .aviseme { margin-top: 18px; }
+.aviseme { grid-column: 1 / -1; background: #fff; border: 1.5px solid var(--linha-escura); border-top: 6px solid var(--apito); border-radius: 8px; padding: 20px; max-width: 640px; width: 100%; margin: 6px auto 0; text-align: left; box-shadow: var(--sombra); box-sizing: border-box; color: var(--tinta); }
+.aviseme-titulo { font-size: 20px; line-height: 1.15; margin: 0 0 4px; }
+.aviseme-sub { font-size: 13px; color: var(--tinta-suave); margin: 0 0 14px; }
+.aviseme label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.aviseme input[type=text], .aviseme select { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1.5px solid var(--linha-escura); border-radius: 6px; background: var(--giz); color: var(--tinta); margin-top: 4px; font-size: 16px; font-weight: 400; }
+.aviseme-linha { display: flex; gap: 10px; flex-wrap: wrap; }
+.aviseme-linha > label { flex: 1 1 180px; min-width: 0; }
+.aviseme .aceite-termos { font-weight: 500; font-size: 12.5px; margin-bottom: 12px; }
+.aviseme .aceite-termos input { width: auto; margin-top: 3px; }
+.aviseme-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aviseme-ok { font-weight: 700; color: var(--verde-quadra); margin: 6px 0; }
+.btn-link-retry { background: none; border: 0; padding: 0; color: #B8371A; font-weight: 700; text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* ---------- prévia pública (visitante) ---------- */
+.aviso-publico { background: rgba(16, 20, 43, 0.05); border: 1px solid var(--linha-escura); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+.previa-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.previa-chip { background: #fff; border: 1px solid var(--linha-escura); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+
+/* ---------- ranking ---------- */
+.ranking-explicacao { font-size: 13px; color: var(--tinta-suave); line-height: 1.5; margin: 0 0 16px; }
+.ranking-legenda { font-size: 12.5px; color: var(--tinta-suave); margin: 14px 0 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ranking-legenda svg { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* ---------- Como funciona / Sobre ---------- */
+.como-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.como-cartao { display: flex; flex-direction: column; gap: 8px; background: #fff; border-top: 5px solid var(--apito); border-radius: 6px; box-shadow: var(--sombra); padding: 18px; text-decoration: none; color: var(--tinta); font-size: 14px; line-height: 1.45; }
+.como-cartao strong { font-size: 16px; }
+.como-papel { font-family: var(--fonte-dado); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B8371A; font-weight: 700; }
+.como-bloco { background: #fff; border: 1px solid var(--linha-escura); border-radius: 8px; padding: 18px; font-size: 14.5px; line-height: 1.55; }
+.como-bloco p { margin: 6px 0 0; }
+.como-bloco ol { margin: 10px 0 0; padding-left: 20px; }
+.como-bloco li { margin-bottom: 6px; }
+.sobre-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.sobre-num strong { display: block; font-size: 28px; font-family: var(--fonte-placar); line-height: 1; }
+.sobre-num span { font-size: 12px; color: var(--tinta-suave); }
+@media (max-width: 760px) {
+  .como-grade { grid-template-columns: 1fr; }
+  .sobre-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.grade-cartoes > .vazio, .grade-cartoes > .vazio-com-acao { grid-column: 1 / -1; }
+.vazio-com-acao { padding-left: 16px; padding-right: 16px; }

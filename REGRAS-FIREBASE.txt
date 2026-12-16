@@ -1,0 +1,45 @@
+REGRAS NOVAS DO FIREBASE — para o botão "Avise-me" (item 4)
+
+ONDE: Firebase Console > Realtime Database > aba "Regras".
+COMO: NÃO apague as regras que já existem. Dentro de  "rules": { ... }  acrescente o bloco abaixo
+(ao lado de "torneios", "rankingTimes" etc., com vírgula entre os blocos).
+Troque EMAIL_ADMIN_1 e EMAIL_ADMIN_2 pelos mesmos dois e-mails que estão em ADMIN_EMAILS no firebase-config.js.
+
+    "interessados": {
+      ".read": "auth != null && (auth.token.email === 'EMAIL_ADMIN_1' || auth.token.email === 'EMAIL_ADMIN_2')",
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && auth != null && (auth.token.email === 'EMAIL_ADMIN_1' || auth.token.email === 'EMAIL_ADMIN_2'))",
+        ".validate": "newData.hasChildren(['cidade','modalidade','contato','tipoContato','consentimento','criadoEm'])",
+        "cidade": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80" },
+        "modalidade": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "contato": { ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120" },
+        "tipoContato": { ".validate": "newData.val() === 'email' || newData.val() === 'whatsapp'" },
+        "consentimento": { ".validate": "newData.val() === true" },
+        "criadoEm": { ".validate": "newData.val() === now" },
+        "$outro": { ".validate": false }
+      }
+    }
+
+O QUE ESSAS REGRAS FAZEM (em português):
+- Qualquer visitante pode CRIAR um pedido novo, mas só com os 6 campos acima, com tamanho limitado,
+  com o aceite marcado e com a data do servidor. Qualquer outro campo é recusado.
+- Ninguém, nem visitante nem usuário comum, consegue LER, ALTERAR ou APAGAR pedidos. Só os dois admins leem e apagam.
+- Pedido existente nunca é sobrescrito (é isso que impede um robô de apagar os pedidos dos outros).
+
+LIMITE HONESTO CONTRA SPAM:
+O Firebase no plano gratuito não tem limite de envios por pessoa. O site já barra o básico
+(campo-isca invisível que robôs preenchem, 1 envio a cada 30 s, no máximo 3 por dia por aparelho),
+e as regras barram lixo grande. Um robô determinado, que ignore o site e fale direto com o Firebase,
+ainda conseguiria encher a lista de pedidos válidos — você apagaria pela aba "Interessados" do painel.
+Se isso virar problema, o próximo passo é ligar o Firebase App Check (reCAPTCHA), que dá para fazer depois.
+
+TESTE: abra o site, peça um aviso e confira em admin-secreto.html > aba "Interessados".
+Se o site disser "Não conseguimos registrar agora", as regras ainda não foram publicadas (ou os e-mails estão diferentes).
+
+----------------------------------------------------------------------------------------------
+OPCIONAL (decisão sua, não é obrigatório): TIMES PARA VISITANTES
+Hoje o Firebase nega a leitura de "times" para quem não está logado — essa era a causa do erro na tela Times.
+Eu NÃO mexi nisso: o nó "times" guarda elenco (nomes de atletas), e a regra não consegue liberar só alguns campos.
+Em vez disso, o visitante vê uma prévia segura (times do ranking + inscritos em torneios).
+Se um dia você quiser que o visitante veja a lista completa (como a Política de Privacidade hoje diz que ele vê),
+é só liberar "times": { ".read": true } — mas aí os elencos de times ficam públicos. Me avise antes de fazer.
