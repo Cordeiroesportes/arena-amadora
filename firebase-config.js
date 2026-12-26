@@ -31,7 +31,10 @@ const MODALIDADES = [
   "Basquete",
   "Handebol",
   "Tênis",
-  "Tênis de Mesa"
+  "Tênis de Mesa",
+  "Bicicleta Speed",
+  "Mountain Bike",
+  "Downhill"
 ];
 const GENEROS = ["Masculino", "Feminino", "Misto"];
 const CATEGORIAS = ["Infantil", "Juvenil", "Adulto", "Master", "Livre"];
