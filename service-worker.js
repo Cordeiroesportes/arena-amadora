@@ -5,7 +5,7 @@
    de um deploy novo), com fallback pro cache quando offline.
    ========================================================= */
 
-const CACHE_NAME = "arena-amadora-v19";
+const CACHE_NAME = "arena-amadora-v20";
 
 const ARQUIVOS_ESSENCIAIS = [
   "./index.html",
@@ -19,7 +19,7 @@ const ARQUIVOS_ESSENCIAIS = [
   "./icons/icon-512-maskable.png",
   "./icons/favicon-32.png",
   "./icons/logo-topo.png",
-  "./icons/logo-completa.png"
+  "./icons/logo-nome.webp"
 ];
 
 self.addEventListener("install", function (event) {
